@@ -987,7 +987,8 @@ static bool     r2_active(void);
 static void rx_start(void) {
     // DIO1 (where wired) is raised by every flag the loop looks at, so "DIO1 low" means
     // "nothing to read": radio.irq can skip the SPI poll and sleep until it rises.
-    const RadioLibIrqFlags_t f = RADIOLIB_IRQ_RX_DEFAULT_FLAGS | (1UL << RADIOLIB_IRQ_PREAMBLE_DETECTED);
+    // Strip TIMEOUT so empty duty-cycle wake windows don't raise DIO1
+    const RadioLibIrqFlags_t f = (RADIOLIB_IRQ_RX_DEFAULT_FLAGS & ~(1UL << RADIOLIB_IRQ_TIMEOUT)) | (1UL << RADIOLIB_IRQ_PREAMBLE_DETECTED);
 #ifdef SPECTER_XL
     rxps_armed = false;
     hdr_latched = false;                                      // a fresh receive: nothing in flight
