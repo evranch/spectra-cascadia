@@ -1002,6 +1002,8 @@ static void rx_start(void) {
             rxps_rx_us = a > b ? a : b; rxps_sleep_us = sl;
         } else { rxps_rx_us = rxps_sleep_us = 0; }
         if (radio.startReceiveDutyCycleAuto(rxps_pre, 0, f, f) == RADIOLIB_ERR_NONE) {
+            digitalWrite(PIN_RXEN, HIGH);
+            digitalWrite(PIN_TXEN, LOW);
             rxps_armed = rxps_sleep_us != 0; rxps_at = millis();
             if (rxps_armed) return;
         } else rxps_fail++;
